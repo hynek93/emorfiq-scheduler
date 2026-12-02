@@ -32,6 +32,8 @@ final class SchedulingServiceProvider extends ServiceProvider
                 cron: CronExpression::fromString('*/15 * * * *'),
                 handler: ImportProductsHandler::class,
                 parameters: ['supplier' => 'acme'],
+                lockTtlSeconds: 600,
+                maxRuntimeSeconds: 1800,
                 description: 'Import products from supplier ACME',
             ),
             new TaskDefinition(
@@ -39,6 +41,8 @@ final class SchedulingServiceProvider extends ServiceProvider
                 cron: CronExpression::fromString('0 3 * * *'),
                 handler: ImportProductsHandler::class,
                 parameters: ['supplier' => 'globex'],
+                lockTtlSeconds: 7200,
+                maxRuntimeSeconds: 14400,
                 timezone: new \DateTimeZone('Europe/Prague'),
                 description: 'Nightly product import from supplier Globex',
             ),
@@ -47,6 +51,8 @@ final class SchedulingServiceProvider extends ServiceProvider
                 cron: CronExpression::fromString('0 8 * * 1-5'),
                 handler: SendInvoiceRemindersHandler::class,
                 parameters: ['daysOverdue' => 14],
+                lockTtlSeconds: 900,
+                maxRuntimeSeconds: 3600,
                 timezone: new \DateTimeZone('Europe/Prague'),
             ),
         ]));
